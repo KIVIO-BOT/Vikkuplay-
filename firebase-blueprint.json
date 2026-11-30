@@ -1,0 +1,255 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public gaming profile for a VikkuPlay player (zero PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vikkuId": { "type": "string", "minLength": 9, "maxLength": 12, "pattern": "^VP-[0-9]{6}$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "usernameLower": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]+$" },
+        "bio": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "avatarConfig": { "type": "object" },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "weeklyXp": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "gamesPlayed": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "unlockedItems": { "type": "array" },
+        "achievements": { "type": "array" },
+        "privacy": { "type": "object" },
+        "online": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "currentRoomId": { "type": "string", "maxLength": 20 },
+        "currentGame": { "type": "string", "maxLength": 40 },
+        "isSuspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "vikkuId",
+        "username",
+        "usernameLower",
+        "avatarConfig",
+        "level",
+        "xp",
+        "weeklyXp",
+        "coins",
+        "gamesPlayed",
+        "wins",
+        "streakDays",
+        "unlockedItems",
+        "achievements",
+        "privacy",
+        "online",
+        "lastSeen",
+        "isSuspended",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Isolated private PII and account moderation lists.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "blockedUsers": { "type": "array" },
+        "mutedUsers": { "type": "array" },
+        "lastDailyClaimDay": { "type": "string", "maxLength": 20 },
+        "dailyMissions": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "blockedUsers", "mutedUsers", "lastDailyClaimDay", "dailyMissions", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Uniqueness reservation mapping lowercase username to uid.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vikkuId": { "type": "string", "minLength": 9, "maxLength": 12, "pattern": "^VP-[0-9]{6}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "vikkuId", "createdAt"]
+    },
+    "VikkuIdClaim": {
+      "title": "VikkuIdClaim",
+      "description": "Uniqueness reservation mapping VP-XXXXXX ID to uid.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Directed friend request between two users.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUsername": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "fromVikkuId": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "toUsername": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "fromUsername", "fromVikkuId", "toUsername", "status", "createdAt", "updatedAt"]
+    },
+    "FriendEdge": {
+      "title": "FriendEdge",
+      "description": "Confirmed friend link stored under a user's friends subcollection.",
+      "type": "object",
+      "properties": {
+        "friendUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "vikkuId": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["friendUid", "username", "vikkuId", "addedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Private direct message between two friends.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUsername": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "participants": { "type": "array" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "recipientUid", "senderUsername", "participants", "text", "read", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification for friend requests, room invites, messages, results, and rewards.",
+      "type": "object",
+      "properties": {
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUsername": { "type": "string", "maxLength": 32 },
+        "type": { "type": "string", "enum": ["friend_request", "room_invite", "message", "game_result", "daily_reward"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "roomId": { "type": "string", "maxLength": 20 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["toUid", "fromUid", "type", "title", "body", "read", "createdAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Completed multiplayer match record.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "gameType": { "type": "string", "enum": ["spy", "draw", "quiz", "word", "mini"] },
+        "winnerUid": { "type": "string", "maxLength": 128 },
+        "winnerUsername": { "type": "string", "maxLength": 32 },
+        "participantUids": { "type": "array" },
+        "results": { "type": "array" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "gameType", "winnerUid", "winnerUsername", "participantUids", "results", "createdBy", "playedAt"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "Moderation report submitted by a user.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUsername": { "type": "string", "maxLength": 32 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 500 },
+        "roomId": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "targetUid", "reason", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "TestConnection": {
+      "title": "TestConnection",
+      "description": "Read-only connection check document.",
+      "type": "object",
+      "properties": {
+        "ok": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public gaming profiles indexed by uid."
+    },
+    "/users/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Owner-only PII and daily claim / block lists."
+    },
+    "/users/{uid}/friends/{friendUid}": {
+      "schema": { "$ref": "#/entities/FriendEdge" },
+      "description": "Confirmed friends for a user."
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique lowercase username claims."
+    },
+    "/vikkuIds/{vikkuId}": {
+      "schema": { "$ref": "#/entities/VikkuIdClaim" },
+      "description": "Unique VP-XXXXXX ID lookup claims."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend requests between players."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Direct messages between two users."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notifications."
+    },
+    "/matchHistory/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Multiplayer match history records."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/UserReport" },
+      "description": "Moderation and abuse reports."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin users."
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/TestConnection" },
+      "description": "Startup connection probe."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "VikkuPlay",
+  "description": "Real-time social party gaming platform with multiplayer rooms, WebRTC voice chat, custom avatars, and interactive party games.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
